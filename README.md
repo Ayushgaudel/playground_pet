@@ -35,3 +35,8 @@ one thing that is best about this pet is that it gives you good advice automatic
 you get the motivation after seeing those texts from your pet if you download and keep it in your 
 desktop 
 
+### SOUND:
+There is a dog barking sound which gives you realistic feeling.
+
+
+#### BUILT WITH GODOT ENGINE (BUILT WITH LOTS OF EFFORTS AND LOVE)
