@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ctp7upegq58uc" path="res://scripts/pet.gd" id="1_mtwb2"]
 [ext_resource type="Texture2D" uid="uid://b7brd0quh7hmc" path="res://kithfell-sampler-sprite-pack/02_Actions_Rest_And_Play/128x128/sheets/beagle_liedown_sheet.png" id="2_2ywpi"]
 [ext_resource type="AudioStream" uid="uid://dnqxl6byiaqd7" path="res://yodguard-friendly-small-dog-bark-2-535476.mp3" id="3_2ywpi"]
+[ext_resource type="AudioStream" uid="uid://7gjvik06yjug" path="res://foxsound.mp3" id="4_8v6pd"]
 [ext_resource type="FontFile" uid="uid://d25h8dvaqv6n1" path="res://Arial Black.ttf" id="4_iwvja"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mtwb2"]
@@ -250,7 +251,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"jump",
-"speed": 35.0
+"speed": 30.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -387,7 +388,7 @@ script = ExtResource("1_mtwb2")
 position = Vector2(96.5, 78.5)
 scale = Vector2(1.9140625, 1.9296875)
 sprite_frames = SubResource("SpriteFrames_k5oq3")
-animation = &"jump"
+animation = &"angry_sit"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2079476767]
 
@@ -397,6 +398,10 @@ shape = SubResource("CircleShape2D_mtwb2")
 
 [node name="bark" type="AudioStreamPlayer2D" parent="." unique_id=1398499897]
 stream = ExtResource("3_2ywpi")
+autoplay = true
+
+[node name="fox" type="AudioStreamPlayer2D" parent="." unique_id=1518163766]
+stream = ExtResource("4_8v6pd")
 autoplay = true
 
 [node name="advice" type="Label" parent="." unique_id=1709394894]

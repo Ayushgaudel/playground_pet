@@ -12,9 +12,10 @@ var drag_offset = Vector2()
 var idle_timer = 0.0
 var is_idle = false
 var sleep_time = 0.0
+var sleeping = false
 var screen_size = Vector2()
-var window_size = Vector2(200, 200)
-	
+var window_size = Vector2(500, 500)
+## above are all variables
 func _physics_process(delta: float) -> void:
 	if chase:
 		DisplayServer.window_set_position(DisplayServer.mouse_get_position() - Vector2i(100, 100))
@@ -70,6 +71,18 @@ func maybe_idle():
 #adding func
 
 func _on_area_input(_viewport, event, _shape_idx):
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		sleeping = not sleeping
+		chase = false
+		is_dragging = false
+		sleep_time = 0.0
+		is_idle = false
+		speed = 0
+		if sleeping:
+			animated_sprite_2d.play("sit")
+		else:
+			animated_sprite_2d.play("right_side")
+		return
 	if event is InputEventMouseButton and event.double_click:
 		chase = not chase
 	if event is InputEventMouseButton:
@@ -95,8 +108,8 @@ func _on_area_input(_viewport, event, _shape_idx):
 
 func pet_advice():
 	while true:
-		$advice.text = ["Drink water!", "Go study!", "Take a break!", "Sit up straight!", "Work hard!", "Remember your dreams!", "Know your value", "Don't wait for perfect movement!", "Procastination kills"].pick_random()
+		$advice.text = ["Drink water!", "Go study!", "Sit up straight!", "Work hard!", "Remember your dreams!", "Know your value", "Don't wait for perfect movement!", "Procastination kills"].pick_random()
 		$advice.show()
-		await get_tree().create_timer(5).timeout
+		await get_tree().create_timer(10).timeout
 		$advice.hide()
-		await get_tree().create_timer(30).timeout
+		await get_tree().create_timer(20).timeout
