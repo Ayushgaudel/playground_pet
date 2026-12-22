@@ -1,0 +1,154 @@
+{
+  "collectionId": "kithfell-sampler",
+  "title": "Kithfell Sampler",
+  "subtitle": "Three animals and one rest action, free",
+  "series": "Kithfell",
+  "gridVariants": [
+    128
+  ],
+  "masterPaletteSize": 224,
+  "packs": [
+    {
+      "folder": "01_Companions_And_Beasts",
+      "title": "Kithfell 01: Companions and Beasts",
+      "character": "draughtHorse",
+      "animations": {
+        "idle": 1,
+        "walk": 9
+      },
+      "directions": {
+        "idle": [
+          "south",
+          "west",
+          "east",
+          "north"
+        ],
+        "walk": [
+          "south",
+          "east"
+        ]
+      },
+      "paidOnly": [],
+      "paletteSize": 128,
+      "files": 22,
+      "ofPaidPackFiles": 374,
+      "demoCutPercent": 5.9,
+      "framesOnly": true,
+      "url": "https://csaf.itch.io/kithfell-01-companions-and-beasts"
+    },
+    {
+      "folder": "02_House_Pets",
+      "title": "Kithfell 02: House Pets",
+      "character": "beagle",
+      "animations": {
+        "idle": 1,
+        "walk": 6
+      },
+      "directions": {
+        "idle": [
+          "south",
+          "west",
+          "east",
+          "north"
+        ],
+        "walk": [
+          "south",
+          "west",
+          "east",
+          "north"
+        ]
+      },
+      "paidOnly": [],
+      "paletteSize": 176,
+      "files": 35,
+      "ofPaidPackFiles": 618,
+      "demoCutPercent": 5.7,
+      "framesOnly": false,
+      "url": "https://csaf.itch.io/kithfell-02-house-pets"
+    },
+    {
+      "folder": "03_The_Wildwood",
+      "title": "Kithfell 03: The Wildwood",
+      "character": "redFox",
+      "animations": {
+        "idle": 1,
+        "walk": 6
+      },
+      "directions": {
+        "idle": [
+          "south",
+          "west",
+          "east",
+          "north"
+        ],
+        "walk": [
+          "south",
+          "west",
+          "east",
+          "north"
+        ]
+      },
+      "paidOnly": [
+        "forage",
+        "forage_start"
+      ],
+      "paletteSize": 224,
+      "files": 35,
+      "ofPaidPackFiles": 1190,
+      "demoCutPercent": 2.9,
+      "framesOnly": false,
+      "url": "https://csaf.itch.io/kithfell-03-the-wildwood"
+    },
+    {
+      "folder": "02_Actions_Rest_And_Play",
+      "title": "Kithfell 02 Actions: Lie Down, Sleep and Eat",
+      "character": "beagle",
+      "animations": {
+        "liedown": 5
+      },
+      "directions": {
+        "liedown": [
+          "south",
+          "west",
+          "east",
+          "north"
+        ]
+      },
+      "paidOnly": [
+        "eat",
+        "eat_start",
+        "idle",
+        "sleep"
+      ],
+      "paletteSize": 176,
+      "files": 24,
+      "ofPaidPackFiles": 1860,
+      "demoCutPercent": 1.3,
+      "framesOnly": false,
+      "url": "https://csaf.itch.io/kithfell-02-actions-rest-and-play"
+    }
+  ],
+  "statesByCharacter": {
+    "draughtHorse": {
+      "idle": "01_Companions_And_Beasts",
+      "walk": "01_Companions_And_Beasts"
+    },
+    "beagle": {
+      "idle": "02_House_Pets",
+      "walk": "02_House_Pets",
+      "liedown": "02_Actions_Rest_And_Play"
+    },
+    "redFox": {
+      "idle": "03_The_Wildwood",
+      "walk": "03_The_Wildwood"
+    }
+  },
+  "totals": {
+    "packs": 4,
+    "animals": 3,
+    "byteCopies": 105,
+    "godotFolders": 3,
+    "frameMapEntries": 76
+  },
+  "excludes": "Each folder holds ONE animal's files from the paid pack it is named after, at 128x128 only, byte for byte; the paid packs carry the rest of every cast, the 64x64 grid, the forage loop, the eat and sleep actions, and (for the draught horse) the west and north walk facings, sheets and engine layers."
+}
