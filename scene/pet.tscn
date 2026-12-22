@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ctp7upegq58uc" path="res://scripts/pet.gd" id="1_mtwb2"]
 [ext_resource type="Texture2D" uid="uid://b7brd0quh7hmc" path="res://kithfell-sampler-sprite-pack/02_Actions_Rest_And_Play/128x128/sheets/beagle_liedown_sheet.png" id="2_2ywpi"]
+[ext_resource type="AudioStream" uid="uid://dnqxl6byiaqd7" path="res://yodguard-friendly-small-dog-bark-2-535476.mp3" id="3_2ywpi"]
+[ext_resource type="FontFile" uid="uid://d25h8dvaqv6n1" path="res://Arial Black.ttf" id="4_iwvja"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mtwb2"]
 atlas = ExtResource("2_2ywpi")
@@ -26,30 +28,6 @@ region = Rect2(512, 384, 128, 128)
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2ywpi"]
 load_path = "res://.godot/imported/redFox_walk_sheet.png-e4da535a1910fda3b548dcfd202e347f.ctex"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_iwvja"]
-atlas = SubResource("CompressedTexture2D_2ywpi")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8v6pd"]
-atlas = SubResource("CompressedTexture2D_2ywpi")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6g2ha"]
-atlas = SubResource("CompressedTexture2D_2ywpi")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ny2up"]
-atlas = SubResource("CompressedTexture2D_2ywpi")
-region = Rect2(384, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3x7tn"]
-atlas = SubResource("CompressedTexture2D_2ywpi")
-region = Rect2(512, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f55ke"]
-atlas = SubResource("CompressedTexture2D_2ywpi")
-region = Rect2(640, 0, 128, 128)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_q3cht"]
 atlas = SubResource("CompressedTexture2D_2ywpi")
 region = Rect2(0, 384, 128, 128)
@@ -73,6 +51,30 @@ region = Rect2(512, 384, 128, 128)
 [sub_resource type="AtlasTexture" id="AtlasTexture_xio26"]
 atlas = SubResource("CompressedTexture2D_2ywpi")
 region = Rect2(640, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iwvja"]
+atlas = SubResource("CompressedTexture2D_2ywpi")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8v6pd"]
+atlas = SubResource("CompressedTexture2D_2ywpi")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6g2ha"]
+atlas = SubResource("CompressedTexture2D_2ywpi")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ny2up"]
+atlas = SubResource("CompressedTexture2D_2ywpi")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3x7tn"]
+atlas = SubResource("CompressedTexture2D_2ywpi")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f55ke"]
+atlas = SubResource("CompressedTexture2D_2ywpi")
+region = Rect2(640, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7tq6m"]
 atlas = SubResource("CompressedTexture2D_2ywpi")
@@ -206,29 +208,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_iwvja")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8v6pd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6g2ha")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ny2up")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3x7tn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f55ke")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 35.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_q3cht")
 }, {
 "duration": 1.0,
@@ -247,8 +226,31 @@ animations = [{
 "texture": SubResource("AtlasTexture_xio26")
 }],
 "loop": 1,
-"name": &"jump",
+"name": &"idle",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iwvja")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8v6pd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6g2ha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ny2up")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3x7tn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f55ke")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 35.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -360,6 +362,24 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_mtwb2"]
 radius = 49.24429
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ksfsf"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.99999994, 0.93304926, 0.8684778, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_wlb43"]
+font = ExtResource("4_iwvja")
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 11
+
 [node name="pet" type="Node2D" unique_id=2060428739]
 script = ExtResource("1_mtwb2")
 
@@ -367,11 +387,53 @@ script = ExtResource("1_mtwb2")
 position = Vector2(96.5, 78.5)
 scale = Vector2(1.9140625, 1.9296875)
 sprite_frames = SubResource("SpriteFrames_k5oq3")
-animation = &"idle"
-autoplay = "idle"
+animation = &"jump"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2079476767]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1837309867]
 position = Vector2(96, 136)
 shape = SubResource("CircleShape2D_mtwb2")
+
+[node name="bark" type="AudioStreamPlayer2D" parent="." unique_id=1398499897]
+stream = ExtResource("3_2ywpi")
+autoplay = true
+
+[node name="advice" type="Label" parent="." unique_id=1709394894]
+custom_minimum_size = Vector2(160, 0)
+offset_left = 20.0
+offset_right = 180.0
+offset_bottom = 40.0
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_ksfsf")
+label_settings = SubResource("LabelSettings_wlb43")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Polygon2D" type="Polygon2D" parent="advice" unique_id=1162131952]
+position = Vector2(-66, 39)
+polygon = PackedVector2Array(108, 32, 109, 34, 112, 33, 112, 30, 109, 30)
+
+[node name="Polygon2D2" type="Polygon2D" parent="advice" unique_id=2058053958]
+position = Vector2(-73, 32)
+polygon = PackedVector2Array(108, 32, 109, 34, 112, 33, 112, 30, 109, 30)
+
+[node name="Polygon2D3" type="Polygon2D" parent="advice" unique_id=170520474]
+position = Vector2(-76, 25)
+polygon = PackedVector2Array(108, 32, 109, 34, 112, 33, 112, 30, 109, 30)
+
+[node name="Polygon2D5" type="Polygon2D" parent="advice" unique_id=1005630931]
+position = Vector2(-79, 9)
+polygon = PackedVector2Array(108, 32, 109, 34, 112, 33, 112, 30, 109, 30)
+
+[node name="Polygon2D6" type="Polygon2D" parent="advice" unique_id=587558211]
+position = Vector2(-79, 15)
+polygon = PackedVector2Array(108, 32, 109, 34, 112, 33, 112, 30, 109, 30)
+
+[node name="Polygon2D4" type="Polygon2D" parent="advice" unique_id=290623282]
+position = Vector2(-62, 44)
+polygon = PackedVector2Array(108, 32, 109, 34, 112, 33, 112, 30, 109, 30)
