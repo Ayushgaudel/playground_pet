@@ -8,6 +8,30 @@
 [ext_resource type="Texture2D" uid="uid://dm17tqiqgke2j" path="res://Dust_02.png" id="6_6g2ha"]
 [ext_resource type="Texture2D" uid="uid://c8b8ahtdwbw" path="res://dust1.png" id="7_3x7tn"]
 [ext_resource type="Texture2D" uid="uid://dd33bm7j342vo" path="res://dust3.png" id="8_f55ke"]
+[ext_resource type="AudioStream" uid="uid://com6ldh6usl14" path="res://horse_soundwalking.mp3" id="9_f55ke"]
+[ext_resource type="AudioStream" uid="uid://dgapdyaojuy0o" path="res://sleep_sound.mp3" id="10_q3cht"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqsfq"]
+atlas = ExtResource("7_3x7tn")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53t12"]
+atlas = ExtResource("8_f55ke")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8o6yl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqsfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_53t12")
+}],
+"loop": 1,
+"name": &"dust_animation_2",
+"speed": 5.0
+}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mtwb2"]
 atlas = ExtResource("2_2ywpi")
@@ -277,7 +301,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"left_side",
-"speed": 8.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -320,7 +344,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"right_side",
-"speed": 8.0
+"speed": 13.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -462,36 +486,22 @@ animations = [{
 "speed": 3.0
 }]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dqsfq"]
-atlas = ExtResource("7_3x7tn")
-region = Rect2(0, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_53t12"]
-atlas = ExtResource("8_f55ke")
-region = Rect2(0, 0, 16, 16)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_8o6yl"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dqsfq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_53t12")
-}],
-"loop": 0,
-"name": &"dust_animation_2",
-"speed": 5.0
-}]
-
 [node name="pet" type="Node2D" unique_id=2060428739]
 script = ExtResource("1_mtwb2")
 
+[node name="dust1" type="AnimatedSprite2D" parent="." unique_id=636054422]
+position = Vector2(91.00001, 186)
+scale = Vector2(6.71875, 2.0781248)
+sprite_frames = SubResource("SpriteFrames_8o6yl")
+animation = &"dust_animation_2"
+frame = 1
+frame_progress = 1.0
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=602750099]
-position = Vector2(96.5, 78.5)
+position = Vector2(92.999985, 82.00001)
 scale = Vector2(1.9140625, 1.9296875)
 sprite_frames = SubResource("SpriteFrames_k5oq3")
-animation = &"jump"
+animation = &"sit"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2079476767]
 
@@ -547,17 +557,18 @@ position = Vector2(-62, 44)
 polygon = PackedVector2Array(108, 32, 109, 34, 112, 33, 112, 30, 109, 30)
 
 [node name="dust" type="AnimatedSprite2D" parent="." unique_id=713636809]
-position = Vector2(94.00001, 25)
-scale = Vector2(2.7734375, 1.0703125)
+position = Vector2(98, 24)
+scale = Vector2(2.8710935, 1.0039063)
 sprite_frames = SubResource("SpriteFrames_wlb43")
 animation = &"dust_animation1"
 frame = 9
 frame_progress = 1.0
 
-[node name="dust1" type="AnimatedSprite2D" parent="." unique_id=636054422]
-position = Vector2(95.99999, 129)
-scale = Vector2(8.234375, 8.609375)
-sprite_frames = SubResource("SpriteFrames_8o6yl")
-animation = &"dust_animation_2"
-frame = 1
-frame_progress = 1.0
+[node name="walking" type="AudioStreamPlayer2D" parent="." unique_id=2139097970]
+stream = ExtResource("9_f55ke")
+volume_db = -32.074
+
+[node name="sleeping" type="AudioStreamPlayer2D" parent="." unique_id=2055013622]
+position = Vector2(91.00001, 186)
+scale = Vector2(6.71875, 2.0781248)
+stream = ExtResource("10_q3cht")

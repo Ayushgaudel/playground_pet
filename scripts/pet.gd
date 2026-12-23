@@ -1,6 +1,10 @@
 extends Node2D
 @onready var advice: Label = $advice
 @onready var fox: AudioStreamPlayer2D = $fox
+@onready var dust: AnimatedSprite2D = $dust
+@onready var dust_1: AnimatedSprite2D = $dust1
+@onready var walking: AudioStreamPlayer2D = $walking
+@onready var sleep: AudioStreamPlayer2D = $sleeping
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var area: Area2D = $Area2D
@@ -17,13 +21,22 @@ var sleeping = false
 var screen_size = Vector2()
 var window_size = Vector2(500, 500)
 ## above are all variables
+
+
+## this is main func
 func _physics_process(delta: float) -> void:
+	
 	if chase:
 		DisplayServer.window_set_position(DisplayServer.mouse_get_position() - Vector2i(100, 100))
 	if sleep_time > 10:
 		if animated_sprite_2d.animation != "sit":
 			animated_sprite_2d.play("sit")
-			$bark.play()
+			sleep.play()
+	if animated_sprite_2d.animation != "sit":
+		$sleeping.stop()
+	elif not $sleeping.playing:
+		$sleeping.play()
+
 		return
 	if is_idle:
 		idle_timer -= delta
@@ -71,7 +84,7 @@ func maybe_idle():
 		if chosen == "sit" or chosen == "right_sit":
 			$bark.play()
 			
-#adding func
+## this is for action, command of mouse buttons
 func _on_area_input(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		sleeping = not sleeping
@@ -116,11 +129,29 @@ func _on_area_input(_viewport, event, _shape_idx):
 		is_idle = true
 		idle_timer = 1.0
 		animated_sprite_2d.play("jump")
-
+## this func is for giving advice 
 func pet_advice():
 	while true:
 		$advice.text = ["Drink water!", "Go study!", "Sit up straight!", "Work hard!", "Remember your dreams!", "Know your value", "Don't wait for perfect movement!", "Procastination kills"].pick_random()
 		$advice.show()
+		dust.play()
 		await get_tree().create_timer(10).timeout
 		$advice.hide()
 		await get_tree().create_timer(20).timeout
+
+## this is for walk animation, when pet walks it leaves dusts
+func _process(delta):
+	var walk = animated_sprite_2d.animation == "right_side"
+	$dust1.visible = walk
+	if not walk:
+		$walking.stop()
+	elif not $walking.playing:
+		$walking.play()
+	if walk:
+		
+		$dust1.play("dust_animation_2")
+		$dust1.modulate.a -= delta * 4
+		if $dust1.modulate.a <= 0:
+			$dust1.modulate.a = 1.0
+	
+		
