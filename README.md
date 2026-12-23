@@ -37,6 +37,10 @@ desktop
 
 ### SOUND:
 There is a dog barking sound which gives you realistic feeling.
+when you left click on dog it sleeps and sound plays of it snoring 
 
+### EFFECTS:
+There is a walking effect, when you walk you can see dust particles, there is surprise 
+text effect also, before text appears you can see a white bubble slowing bursting
 
 #### BUILT WITH GODOT ENGINE (BUILT WITH LOTS OF EFFORTS AND LOVE)
