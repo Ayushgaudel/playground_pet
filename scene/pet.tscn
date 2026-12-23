@@ -5,6 +5,9 @@
 [ext_resource type="AudioStream" uid="uid://dnqxl6byiaqd7" path="res://yodguard-friendly-small-dog-bark-2-535476.mp3" id="3_2ywpi"]
 [ext_resource type="AudioStream" uid="uid://7gjvik06yjug" path="res://foxsound.mp3" id="4_8v6pd"]
 [ext_resource type="FontFile" uid="uid://d25h8dvaqv6n1" path="res://Arial Black.ttf" id="4_iwvja"]
+[ext_resource type="Texture2D" uid="uid://dm17tqiqgke2j" path="res://Dust_02.png" id="6_6g2ha"]
+[ext_resource type="Texture2D" uid="uid://c8b8ahtdwbw" path="res://dust1.png" id="7_3x7tn"]
+[ext_resource type="Texture2D" uid="uid://dd33bm7j342vo" path="res://dust3.png" id="8_f55ke"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mtwb2"]
 atlas = ExtResource("2_2ywpi")
@@ -381,6 +384,106 @@ outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 11
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2ijb"]
+atlas = ExtResource("6_6g2ha")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbtkf"]
+atlas = ExtResource("6_6g2ha")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gxgvp"]
+atlas = ExtResource("6_6g2ha")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2lov2"]
+atlas = ExtResource("6_6g2ha")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxqxf"]
+atlas = ExtResource("6_6g2ha")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2n2q2"]
+atlas = ExtResource("6_6g2ha")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enot5"]
+atlas = ExtResource("6_6g2ha")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwdrw"]
+atlas = ExtResource("6_6g2ha")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ijaf"]
+atlas = ExtResource("6_6g2ha")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_520gu"]
+atlas = ExtResource("6_6g2ha")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wlb43"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v2ijb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lbtkf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gxgvp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2lov2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bxqxf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2n2q2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_enot5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lwdrw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ijaf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_520gu")
+}],
+"loop": 0,
+"name": &"dust_animation1",
+"speed": 3.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqsfq"]
+atlas = ExtResource("7_3x7tn")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53t12"]
+atlas = ExtResource("8_f55ke")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8o6yl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqsfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_53t12")
+}],
+"loop": 0,
+"name": &"dust_animation_2",
+"speed": 5.0
+}]
+
 [node name="pet" type="Node2D" unique_id=2060428739]
 script = ExtResource("1_mtwb2")
 
@@ -388,7 +491,7 @@ script = ExtResource("1_mtwb2")
 position = Vector2(96.5, 78.5)
 scale = Vector2(1.9140625, 1.9296875)
 sprite_frames = SubResource("SpriteFrames_k5oq3")
-animation = &"angry_sit"
+animation = &"jump"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2079476767]
 
@@ -442,3 +545,19 @@ polygon = PackedVector2Array(108, 32, 109, 34, 112, 33, 112, 30, 109, 30)
 [node name="Polygon2D4" type="Polygon2D" parent="advice" unique_id=290623282]
 position = Vector2(-62, 44)
 polygon = PackedVector2Array(108, 32, 109, 34, 112, 33, 112, 30, 109, 30)
+
+[node name="dust" type="AnimatedSprite2D" parent="." unique_id=713636809]
+position = Vector2(94.00001, 25)
+scale = Vector2(2.7734375, 1.0703125)
+sprite_frames = SubResource("SpriteFrames_wlb43")
+animation = &"dust_animation1"
+frame = 9
+frame_progress = 1.0
+
+[node name="dust1" type="AnimatedSprite2D" parent="." unique_id=636054422]
+position = Vector2(95.99999, 129)
+scale = Vector2(8.234375, 8.609375)
+sprite_frames = SubResource("SpriteFrames_8o6yl")
+animation = &"dust_animation_2"
+frame = 1
+frame_progress = 1.0

@@ -1,5 +1,6 @@
 extends Node2D
 @onready var advice: Label = $advice
+@onready var fox: AudioStreamPlayer2D = $fox
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var area: Area2D = $Area2D
@@ -48,9 +49,11 @@ func _physics_process(delta: float) -> void:
 		direction.y *= -1
 		maybe_idle()
 	if is_dragging:
-		var mouse_pos = Vector2(DisplayServer.mouse_get_position())
-		var new_win_pos = mouse_pos - drag_offset
-		DisplayServer.window_set_position(Vector2(new_win_pos))
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+			DisplayServer.window_set_position(Vector2i(Vector2(DisplayServer.mouse_get_position()) - drag_offset))
+		else:
+			is_dragging = false
+			animated_sprite_2d.play("sit" if sleeping else "right_side")
 		return
 		
 func _ready():
@@ -69,7 +72,6 @@ func maybe_idle():
 			$bark.play()
 			
 #adding func
-
 func _on_area_input(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		sleeping = not sleeping
@@ -99,12 +101,21 @@ func _on_area_input(_viewport, event, _shape_idx):
 			drag_offset = mouse_pos - win_pos
 		else:
 			is_dragging = false
-				
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+		is_dragging = true
+		speed = 400
+		sleeping = false
+		is_idle= false
+		
+		chase = false
+		drag_offset = Vector2(DisplayServer.mouse_get_position() - DisplayServer.window_get_position())
+		animated_sprite_2d.play("jump")
+		fox.play()
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 		is_idle = true
 		idle_timer = 1.0
 		animated_sprite_2d.play("jump")
-
 
 func pet_advice():
 	while true:
